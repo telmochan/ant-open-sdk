@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+# ==================== 新闻源配置 ====================
+news:
+  max-items-per-source: 10
+  rss-sources:
+    # 示例：36氪
+    - name: 36氪
+      url: https://36kr.com/feed
+      enabled: true
+    # 示例：InfoQ 中文
+    - name: InfoQ
+      url: https://www.infoq.cn/feed
+      enabled: true
+    # 示例：Hacker News
+    - name: HackerNews
+      url: https://hnrss.org/frontpage
+      enabled: true
+    # 示例：少数派
+    - name: 少数派
+      url: https://sspai.com/feed
+      enabled: true
+
+# ==================== 飞书推送配置 ====================
+feishu:
+  # 飞书自定义机器人 Webhook 地址（必填）
+  # 在飞书群聊中添加自定义机器人，获取 Webhook URL
+  webhook-url: https://open.feishu.cn/open-apis/bot/v2/hook/your-webhook-token
+  # 签名校验密钥（可选，如果机器人开启了签名校验则必填）
+  secret:
+  enabled: true
+
+# ==================== 定时任务配置 ====================
+schedule:
+  # cron 表达式，默认每天早上 9 点执行
+  # 格式：秒 分 时 日 月 周
+  cron: "0 0 9 * * ?"
+  enabled: true
+
+logging:
+  level:
+    cn.telmochan.antopen.news: INFO

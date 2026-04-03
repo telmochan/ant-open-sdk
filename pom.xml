@@ -17,6 +17,7 @@
     <modules>
         <module>/message-client</module>
         <module>demo</module>
+        <module>news-collector</module>
     </modules>
     <dependencyManagement>
         <dependencies>
